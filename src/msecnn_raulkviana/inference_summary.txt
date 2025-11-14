@@ -1,0 +1,295 @@
+MSE-CNN Multi-Stage Evaluation (Using Structured Labels)
+======================================================================
+
+Loading structured labels from: C:\Users\adibr\Desktop\Anant\MTECH\sem3\MSE-CNN-Implementations-main\structured_labels\with_real_ctu\test\RAISE_Test_768x512_Enc_processed_labels_with_real_CTU.txt
+Loaded 467180 entries
+Setting up model on device: cpu
+Loading model parameters from: C:\Users\adibr\Desktop\Anant\MTECH\sem3\MSE-CNN-Implementations-main\MSE-CNN-Implementations-main\model_coefficients\best_coefficients
+Loading model to CPU
+Loading model to CPU
+Loading model to CPU
+Loading model to CPU
+Loading model to CPU
+Model loaded successfully!
+
+======================================================================
+Evaluating Stage 2
+======================================================================
+Total entries: 467180, Valid samples with real_CTU: 467180
+Stage data structure type: <class 'dict'>
+  Keys: ['POC', 'color_ch', 'f_name_label', 'split', 'pic_name', 'cu_size', 'cu_pos', 'RD0', 'RD1', 'RD2', 'RD3', 'RD4', 'RD5', 'real_CTU']
+
+  Sample 0: Original real_CTU shape=torch.Size([64, 64]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 64, 64]), min/max=15.00/161.00
+  Sample 0: cu_size dict={'height': 64, 'width': 64}, cu tensor shape=torch.Size([1, 1, 64, 64]), using h=64, w=64
+
+  Sample 1: Original real_CTU shape=torch.Size([64, 64]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 64, 64]), min/max=15.00/161.00
+  Sample 1: cu_size dict={'height': 64, 'width': 64}, cu tensor shape=torch.Size([1, 1, 64, 64]), using h=64, w=64
+
+  Sample 2: Original real_CTU shape=torch.Size([64, 64]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 64, 64]), min/max=15.00/161.00
+  Sample 2: cu_size dict={'height': 64, 'width': 64}, cu tensor shape=torch.Size([1, 1, 64, 64]), using h=64, w=64
+  Processed 465000/467180 samples...
+  Completed processing. Total: 3187, Skipped: 463993
+
+======================================================================
+Stage 2 METRICS
+======================================================================
+
+Overall Accuracy: 97.96% (3122/3187)
+Skipped samples: 463993
+
+Per-Class Accuracy:
+  Non-Split                :  97.26% (71/73)
+  Quad-Tree                :  97.98% (3051/3114)
+
+Confusion Matrix:
+True\Pred         Non-Split   Quad-Tree
+Non-Split                71           2
+Quad-Tree                63        3051
+
+======================================================================
+Evaluating Stage 3
+======================================================================
+Total entries: 467180, Valid samples with real_CTU: 464549
+Stage data structure type: <class 'dict'>
+  Keys: ['POC', 'color_ch', 'f_name_label', 'split', 'pic_name', 'cu_size', 'cu_pos', 'RD0', 'RD1', 'RD2', 'RD3', 'RD4', 'RD5', 'real_CTU']
+
+  Sample 0: Original real_CTU shape=torch.Size([32, 32]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 32, 32]), min/max=23.00/161.00
+  Sample 0: cu_size dict={'height': 32, 'width': 32}, cu tensor shape=torch.Size([1, 1, 32, 32]), using h=32, w=32
+
+  Sample 1: Original real_CTU shape=torch.Size([32, 32]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 32, 32]), min/max=23.00/161.00
+  Sample 1: cu_size dict={'height': 32, 'width': 32}, cu tensor shape=torch.Size([1, 1, 32, 32]), using h=32, w=32
+
+  Sample 2: Original real_CTU shape=torch.Size([32, 32]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 32, 32]), min/max=23.00/161.00
+  Sample 2: cu_size dict={'height': 32, 'width': 32}, cu tensor shape=torch.Size([1, 1, 32, 32]), using h=32, w=32
+  Processed 449400/464549 samples...
+  Completed processing. Total: 812, Skipped: 463737
+
+======================================================================
+Stage 3 METRICS
+======================================================================
+
+Overall Accuracy: 53.82% (437/812)
+Skipped samples: 463737
+
+Per-Class Accuracy:
+  Non-Split                :   0.00% (0/19)
+  Quad-Tree                :  86.85% (416/479)
+  Horizontal Binary Tree   :   3.05% (4/131)
+  Vertical Binary Tree     :   0.00% (0/82)
+  Horizontal Ternary Tree  :   5.56% (3/54)
+  Vertical Ternary Tree    :  29.79% (14/47)
+
+Confusion Matrix:
+True\Pred         Non-Split   Quad-Tree  Horizontal  Vertical B  Horizontal  Vertical T
+Non-Split                 0           2           0           2           9           6
+Quad-Tree                 0         416           0           0           9          54
+Horizontal Bina           6          80           4           0          20          21
+Vertical Binary           0          62           0           0          16           4
+Horizontal Tern           0          42           0           0           3           9
+Vertical Ternar           3          20           0           0          10          14
+
+======================================================================
+Evaluating Stage 4
+======================================================================
+Total entries: 467180, Valid samples with real_CTU: 456856
+Stage data structure type: <class 'dict'>
+  Keys: ['POC', 'color_ch', 'f_name_label', 'split', 'pic_name', 'cu_size', 'cu_pos', 'RD0', 'RD1', 'RD2', 'RD3', 'RD4', 'RD5', 'real_CTU']
+
+  Sample 0: Original real_CTU shape=torch.Size([16, 16]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 16, 16]), min/max=30.00/132.00
+  Sample 0: cu_size dict={'height': 16, 'width': 16}, cu tensor shape=torch.Size([1, 1, 16, 16]), using h=16, w=16
+
+  Sample 1: Original real_CTU shape=torch.Size([16, 16]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 16, 16]), min/max=30.00/132.00
+  Sample 1: cu_size dict={'height': 16, 'width': 16}, cu tensor shape=torch.Size([1, 1, 16, 16]), using h=16, w=16
+
+  Sample 2: Original real_CTU shape=torch.Size([16, 16]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 16, 16]), min/max=30.00/132.00
+  Sample 2: cu_size dict={'height': 16, 'width': 16}, cu tensor shape=torch.Size([1, 1, 16, 16]), using h=16, w=16
+
+  Sample 5: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 16, 16]), height=16, width=16
+    cu_size_tensor: tensor([[16, 16]]), cu_pos_tensor: tensor([[16,  0]])
+
+  Sample 6: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 16, 16]), height=16, width=16
+    cu_size_tensor: tensor([[16, 16]]), cu_pos_tensor: tensor([[16,  0]])
+
+  Sample 7: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 16, 16]), height=16, width=16
+    cu_size_tensor: tensor([[16, 16]]), cu_pos_tensor: tensor([[16,  0]])
+
+  Sample 8: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 16, 16]), height=16, width=16
+    cu_size_tensor: tensor([[16, 16]]), cu_pos_tensor: tensor([[16,  0]])
+
+  Sample 9: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 16, 16]), height=16, width=16
+    cu_size_tensor: tensor([[16, 16]]), cu_pos_tensor: tensor([[ 0, 16]])
+  Processed 455000/456856 samples...
+  Completed processing. Total: 6757, Skipped: 450099
+
+======================================================================
+Stage 4 METRICS
+======================================================================
+
+Overall Accuracy: 19.12% (1292/6757)
+Skipped samples: 450099
+
+Per-Class Accuracy:
+  Non-Split                :  23.31% (282/1210)
+  Quad-Tree                :   0.00% (0/28)
+  Horizontal Binary Tree   :  20.07% (378/1883)
+  Vertical Binary Tree     :  13.29% (245/1843)
+  Horizontal Ternary Tree  :  38.81% (366/943)
+  Vertical Ternary Tree    :   2.47% (21/850)
+
+Confusion Matrix:
+True\Pred         Non-Split   Quad-Tree  Horizontal  Vertical B  Horizontal  Vertical T
+Non-Split               282           0         229         217         467          15
+Quad-Tree                11           0           4           0          13           0
+Horizontal Bina         494           0         378         297         692          22
+Vertical Binary         575           2         396         245         587          38
+Horizontal Tern         247           0         175         139         366          16
+Vertical Ternar         262           0         170         133         264          21
+
+======================================================================
+Evaluating Stage 5
+======================================================================
+Total entries: 467180, Valid samples with real_CTU: 416929
+Stage data structure type: <class 'dict'>
+  Keys: ['POC', 'color_ch', 'f_name_label', 'split', 'pic_name', 'cu_size', 'cu_pos', 'RD0', 'RD1', 'RD2', 'RD3', 'RD4', 'RD5', 'real_CTU']
+
+  Sample 0: Original real_CTU shape=torch.Size([16, 4]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 16, 4]), min/max=35.00/121.00
+  Sample 0: cu_size dict={'height': 16, 'width': 4}, cu tensor shape=torch.Size([1, 1, 16, 4]), using h=16, w=4
+
+  Sample 1: Original real_CTU shape=torch.Size([16, 4]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 16, 4]), min/max=35.00/121.00
+  Sample 1: cu_size dict={'height': 16, 'width': 4}, cu tensor shape=torch.Size([1, 1, 16, 4]), using h=16, w=4
+
+  Sample 2: Original real_CTU shape=torch.Size([16, 8]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 16, 8]), min/max=30.00/100.00
+  Sample 2: cu_size dict={'height': 16, 'width': 8}, cu tensor shape=torch.Size([1, 1, 16, 8]), using h=16, w=8
+
+  Sample 5: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 4, 16]), height=4, width=16
+    cu_size_tensor: tensor([[ 4, 16]]), cu_pos_tensor: tensor([[16,  0]])
+
+  Sample 6: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 8, 16]), height=8, width=16
+    cu_size_tensor: tensor([[ 8, 16]]), cu_pos_tensor: tensor([[16,  4]])
+
+  Sample 7: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 4, 16]), height=4, width=16
+    cu_size_tensor: tensor([[ 4, 16]]), cu_pos_tensor: tensor([[16, 12]])
+
+  Sample 8: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 4, 16]), height=4, width=16
+    cu_size_tensor: tensor([[ 4, 16]]), cu_pos_tensor: tensor([[16, 12]])
+
+  Sample 9: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 16, 8]), height=16, width=8
+    cu_size_tensor: tensor([[16,  8]]), cu_pos_tensor: tensor([[ 0, 16]])
+  Processed 415200/416929 samples...
+  Completed processing. Total: 8759, Skipped: 408170
+
+======================================================================
+Stage 5 METRICS
+======================================================================
+
+Overall Accuracy: 35.81% (3137/8759)
+Skipped samples: 408170
+
+Per-Class Accuracy:
+  Non-Split                :  72.87% (2530/3472)
+  Horizontal Binary Tree   :   9.38% (178/1898)
+  Vertical Binary Tree     :  13.77% (228/1656)
+  Horizontal Ternary Tree  :   0.68% (7/1032)
+  Vertical Ternary Tree    :  27.67% (194/701)
+
+Confusion Matrix:
+True\Pred         Non-Split   Quad-Tree  Horizontal  Vertical B  Horizontal  Vertical T
+Non-Split              2530         258         136         248          13         287
+Quad-Tree                 0           0           0           0           0           0
+Horizontal Bina        1134         134         178         266          10         176
+Vertical Binary         980         132         132         228          14         170
+Horizontal Tern         510         166         111         220           7          18
+Vertical Ternar         302         126          45          34           0         194
+
+======================================================================
+Evaluating Stage 6
+======================================================================
+Total entries: 467180, Valid samples with real_CTU: 255560
+Stage data structure type: <class 'dict'>
+  Keys: ['POC', 'color_ch', 'f_name_label', 'split', 'pic_name', 'cu_size', 'cu_pos', 'RD0', 'RD1', 'RD2', 'RD3', 'RD4', 'RD5', 'real_CTU']
+
+  Sample 0: Original real_CTU shape=torch.Size([8, 4]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 8, 4]), min/max=35.00/121.00
+  Sample 0: cu_size dict={'height': 8, 'width': 4}, cu tensor shape=torch.Size([1, 1, 8, 4]), using h=8, w=4
+
+  Sample 1: Original real_CTU shape=torch.Size([8, 4]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 8, 4]), min/max=39.00/99.00
+  Sample 1: cu_size dict={'height': 8, 'width': 4}, cu tensor shape=torch.Size([1, 1, 8, 4]), using h=8, w=4
+
+  Sample 2: Original real_CTU shape=torch.Size([8, 8]), dtype=torch.uint8
+  After processing: cu shape=torch.Size([1, 1, 8, 8]), min/max=33.00/92.00
+  Sample 2: cu_size dict={'height': 8, 'width': 8}, cu tensor shape=torch.Size([1, 1, 8, 8]), using h=8, w=8
+
+  Sample 4: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 4, 4]), height=4, width=4
+    cu_size_tensor: tensor([[4, 4]]), cu_pos_tensor: tensor([[12,  0]])
+
+  Sample 5: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 4, 8]), height=4, width=8
+    cu_size_tensor: tensor([[4, 8]]), cu_pos_tensor: tensor([[16, 12]])
+
+  Sample 6: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 4, 8]), height=4, width=8
+    cu_size_tensor: tensor([[4, 8]]), cu_pos_tensor: tensor([[24, 12]])
+
+  Sample 9: Model inference error: ('ac with invalid number! ac =', 0)
+    cu shape: torch.Size([1, 1, 16, 4]), height=16, width=4
+    cu_size_tensor: tensor([[16,  4]]), cu_pos_tensor: tensor([[ 8, 16]])
+  Processed 250100/255560 samples...
+  Completed processing. Total: 3760, Skipped: 251800
+
+======================================================================
+Stage 6 METRICS
+======================================================================
+
+Overall Accuracy: 56.99% (2143/3760)
+Skipped samples: 251800
+
+Per-Class Accuracy:
+  Non-Split                :  63.42% (1860/2933)
+  Horizontal Binary Tree   :   0.66% (2/305)
+  Vertical Binary Tree     :  36.98% (115/311)
+  Horizontal Ternary Tree  :  60.38% (64/106)
+  Vertical Ternary Tree    :  97.14% (102/105)
+
+Confusion Matrix:
+True\Pred         Non-Split   Quad-Tree  Horizontal  Vertical B  Horizontal  Vertical T
+Non-Split              1860          45           9         473         273         273
+Quad-Tree                 0           0           0           0           0           0
+Horizontal Bina          85           2           2         123          82          11
+Vertical Binary          73           0           1         115           2         120
+Horizontal Tern          28           1           1           2          64          10
+Vertical Ternar           3           0           0           0           0         102
+
+All metrics saved to: all_stages_metrics.txt
+
+======================================================================
+EVALUATION SUMMARY
+======================================================================
+Stage 2        :  97.96% (3122/3187)
+Stage 3        :  53.82% (437/812)
+Stage 4        :  19.12% (1292/6757)
+Stage 5        :  35.81% (3137/8759)
+Stage 6        :  56.99% (2143/3760)

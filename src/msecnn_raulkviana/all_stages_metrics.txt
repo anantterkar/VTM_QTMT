@@ -1,0 +1,129 @@
+======================================================================
+MSE-CNN MODEL - ALL STAGES EVALUATION METRICS
+======================================================================
+
+
+======================================================================
+Stage 2 METRICS
+======================================================================
+
+Overall Accuracy: 97.96% (3122/3187)
+Skipped samples: 463993
+
+Per-Class Accuracy:
+  Non-Split                :  97.26% (71/73)
+  Quad-Tree                :  97.98% (3051/3114)
+
+Confusion Matrix:
+True\Pred         Non-Split   Quad-Tree
+Non-Split                71           2
+Quad-Tree                63        3051
+
+
+======================================================================
+Stage 3 METRICS
+======================================================================
+
+Overall Accuracy: 59.22% (275107/464549)
+Skipped samples: 0
+
+Per-Class Accuracy:
+  Non-Split                :   8.15% (627/7693)
+  Quad-Tree                :  85.64% (265507/310015)
+  Horizontal Binary Tree   :   1.08% (606/55907)
+  Vertical Binary Tree     :   3.21% (1392/43370)
+  Horizontal Ternary Tree  :   9.99% (2772/27761)
+  Vertical Ternary Tree    :  21.22% (4203/19803)
+
+Confusion Matrix:
+True\Pred         Non-Split   Quad-Tree  Horizontal  Vertical B  Horizontal  Vertical T
+Non-Split               627        1158          51         750        3391        1716
+Quad-Tree              2019      265507         571        2888        2611       36419
+Horizontal Bina        1474       33269         606        1942        7212       11404
+Vertical Binary         564       28646         198        1392        2493       10077
+Horizontal Tern         613       18091         197         838        2772        5250
+Vertical Ternar         220       14245          31         480         624        4203
+
+
+======================================================================
+Stage 4 METRICS
+======================================================================
+
+Overall Accuracy: 15.28% (69817/456856)
+Skipped samples: 0
+
+Per-Class Accuracy:
+  Non-Split                :  44.46% (17751/39927)
+  Quad-Tree                :   0.17% (82/48129)
+  Horizontal Binary Tree   :  16.73% (21161/126512)
+  Vertical Binary Tree     :   7.24% (8265/114185)
+  Horizontal Ternary Tree  :  31.01% (21600/69648)
+  Vertical Ternary Tree    :   1.64% (958/58455)
+
+Confusion Matrix:
+True\Pred         Non-Split   Quad-Tree  Horizontal  Vertical B  Horizontal  Vertical T
+Non-Split             17751          13        5823        3753       12148         439
+Quad-Tree             23407          82        7269        3426       13192         753
+Horizontal Bina       55752         137       21161       10038       37890        1534
+Vertical Binary       54025         133       18104        8265       32067        1591
+Horizontal Tern       29363          65       12130        5626       21600         864
+Vertical Ternar       27488          49        9699        4621       15640         958
+
+
+======================================================================
+Stage 5 METRICS
+======================================================================
+
+Overall Accuracy: 34.99% (145865/416929)
+Skipped samples: 0
+
+Per-Class Accuracy:
+  Non-Split                :  75.47% (121785/161369)
+  Horizontal Binary Tree   :  10.87% (10218/93988)
+  Vertical Binary Tree     :   9.44% (8136/86204)
+  Horizontal Ternary Tree  :   0.76% (293/38458)
+  Vertical Ternary Tree    :  14.72% (5433/36910)
+
+Confusion Matrix:
+True\Pred         Non-Split   Quad-Tree  Horizontal  Vertical B  Horizontal  Vertical T
+Non-Split            121785       12570        8805        8050         469        9690
+Quad-Tree                 0           0           0           0           0           0
+Horizontal Bina       62230        7308       10218        9242         268        4722
+Vertical Binary       56640        6382        8984        8136         200        5862
+Horizontal Tern       19013       11519        2434        4845         293         354
+Vertical Ternar       18269        8964        2097        2135          12        5433
+
+
+======================================================================
+Stage 6 METRICS
+======================================================================
+
+Overall Accuracy: 54.66% (139689/255560)
+Skipped samples: 0
+
+Per-Class Accuracy:
+  Non-Split                :  58.23% (114314/196320)
+  Horizontal Binary Tree   :   1.67% (396/23731)
+  Vertical Binary Tree     :  66.09% (16216/24537)
+  Horizontal Ternary Tree  :  59.56% (2856/4795)
+  Vertical Ternary Tree    :  95.63% (5907/6177)
+
+Confusion Matrix:
+True\Pred         Non-Split   Quad-Tree  Horizontal  Vertical B  Horizontal  Vertical T
+Non-Split            114314        4197         847       47103       14216       15643
+Quad-Tree                 0           0           0           0           0           0
+Horizontal Bina        1672         129         396       17070        3932         532
+Vertical Binary         529          82         134       16216         334        7242
+Horizontal Tern        1326           7         120          30        2856         456
+Vertical Ternar         255           7           0           5           3        5907
+
+
+======================================================================
+SUMMARY
+======================================================================
+
+Stage 2        :  97.96% (3122/3187)
+Stage 3        :  59.22% (275107/464549)
+Stage 4        :  15.28% (69817/456856)
+Stage 5        :  34.99% (145865/416929)
+Stage 6        :  54.66% (139689/255560)

@@ -1,0 +1,250 @@
+======================================================================
+MSE-CNN FLOPs Calculation (Manual)
+======================================================================
+
+Counting all operations: Conv2d, Linear, PReLU, Add, Mul, etc.
+
+======================================================================
+STAGE 2 (64x64 CUs)
+======================================================================
+
+  Stage 2 - 64x64 CU:
+    first_simple_conv (Conv2d): 1,179,648 FLOPs -> (64, 64)
+    PReLU: 131,072 FLOPs
+    simple_conv_stg1 (Conv2d): 18,874,368 FLOPs
+    simple_conv_no_activation_stg1 (Conv2d): 18,874,368 FLOPs
+    Add (residual): 65,536 FLOPs
+    simple_conv_stg2 (Conv2d): 18,874,368 FLOPs
+    simple_conv_no_activation_stg2 (Conv2d): 18,874,368 FLOPs
+    Add (residual): 65,536 FLOPs
+    sub_net Conv2d(16->8): 1,048,576 FLOPs -> (16, 16)
+    sub_net Conv2d(8->8): 32,768 FLOPs -> (4, 4)
+    Flatten: 128 features
+    Linear(128, 8): 2,048 FLOPs
+    Linear(8, 6): 96 FLOPs
+    Total: 78,617,090 FLOPs = 78.62 MFLOPs
+
+======================================================================
+STAGE 3 (parent_axis=64)
+======================================================================
+
+  Stage 3 - 32x32 CU (parent_axis=64):
+    Residual Conv2d(16->16): 4,718,592 FLOPs
+    Residual Conv2d(16->16): 4,718,592 FLOPs
+    conv_32_xx (Conv2d): 524,288 FLOPs -> (8, 8)
+    sub_net Conv2d(16->32): 65,536 FLOPs -> (2, 2)
+    sub_net Conv2d(32->128): 32,768 FLOPs -> (1, 1)
+    Linear(128, 64): 16,384 FLOPs
+    Linear(64, 6): 768 FLOPs
+    Total: 10,178,066 FLOPs = 10.18 MFLOPs
+
+  Stage 3 - 32x64 CU (parent_axis=64):
+    Residual Conv2d(16->16): 9,437,184 FLOPs
+    Residual Conv2d(16->16): 9,437,184 FLOPs
+    conv_32_xx (Conv2d): 1,048,576 FLOPs -> (8, 8)
+    sub_net Conv2d(16->32): 65,536 FLOPs -> (2, 2)
+    sub_net Conv2d(32->128): 32,768 FLOPs -> (1, 1)
+    Linear(128, 64): 16,384 FLOPs
+    Linear(64, 6): 768 FLOPs
+    Total: 20,237,842 FLOPs = 20.24 MFLOPs
+
+  Stage 3 - 16x16 CU (parent_axis=64):
+    Residual Conv2d(16->16): 1,179,648 FLOPs
+    Residual Conv2d(16->16): 1,179,648 FLOPs
+    conv_16_xx (Conv2d): 131,072 FLOPs -> (4, 4)
+    sub_net Conv2d(16->32): 16,384 FLOPs -> (2, 2)
+    sub_net Conv2d(32->64): 16,384 FLOPs -> (1, 1)
+    Linear(64, 64): 8,192 FLOPs
+    Linear(64, 6): 768 FLOPs
+    Total: 2,557,778 FLOPs = 2.56 MFLOPs
+
+  Stage 3 - 16x32 CU (parent_axis=64):
+    Residual Conv2d(16->16): 2,359,296 FLOPs
+    Residual Conv2d(16->16): 2,359,296 FLOPs
+    conv_16_xx (Conv2d): 262,144 FLOPs -> (4, 4)
+    sub_net Conv2d(16->32): 16,384 FLOPs -> (2, 2)
+    sub_net Conv2d(32->64): 16,384 FLOPs -> (1, 1)
+    Linear(64, 64): 8,192 FLOPs
+    Linear(64, 6): 768 FLOPs
+    Total: 5,072,722 FLOPs = 5.07 MFLOPs
+
+  Stage 3 - 16x64 CU (parent_axis=64):
+    Residual Conv2d(16->16): 4,718,592 FLOPs
+    Residual Conv2d(16->16): 4,718,592 FLOPs
+    conv_16_xx (Conv2d): 524,288 FLOPs -> (4, 4)
+    sub_net Conv2d(16->32): 16,384 FLOPs -> (2, 2)
+    sub_net Conv2d(32->64): 16,384 FLOPs -> (1, 1)
+    Linear(64, 64): 8,192 FLOPs
+    Linear(64, 6): 768 FLOPs
+    Total: 10,102,610 FLOPs = 10.10 MFLOPs
+
+  Stage 3 - 8x8 CU (parent_axis=64):
+    Residual Conv2d(16->16): 294,912 FLOPs
+    Residual Conv2d(16->16): 294,912 FLOPs
+    conv_8_xx (Conv2d): 32,768 FLOPs -> (2, 2)
+    sub_net Conv2d(16->32): 4,096 FLOPs -> (1, 1)
+    Linear(32, 16): 1,024 FLOPs
+    Linear(16, 6): 192 FLOPs
+    Total: 634,322 FLOPs = 0.63 MFLOPs
+
+  Stage 3 - 4x4 CU (parent_axis=64):
+    Residual Conv2d(16->16): 73,728 FLOPs
+    Residual Conv2d(16->16): 73,728 FLOPs
+    conv_4_xx (Conv2d): 8,192 FLOPs -> (2, 2)
+    sub_net Conv2d(16->32): 4,096 FLOPs -> (1, 1)
+    Linear(32, 16): 1,024 FLOPs
+    Linear(16, 6): 192 FLOPs
+    Total: 162,770 FLOPs = 0.16 MFLOPs
+
+======================================================================
+STAGE 4 (parent_axis=32)
+======================================================================
+
+  Stage 4 - 16x16 CU (parent_axis=32):
+    Residual Conv2d(16->16): 1,179,648 FLOPs
+    Residual Conv2d(16->16): 1,179,648 FLOPs
+    conv_16_xx (Conv2d): 131,072 FLOPs -> (4, 4)
+    sub_net Conv2d(16->32): 16,384 FLOPs -> (2, 2)
+    sub_net Conv2d(32->64): 16,384 FLOPs -> (1, 1)
+    Linear(64, 64): 8,192 FLOPs
+    Linear(64, 6): 768 FLOPs
+    Total: 2,557,778 FLOPs = 2.56 MFLOPs
+
+  Stage 4 - 16x32 CU (parent_axis=32):
+    Residual Conv2d(16->16): 2,359,296 FLOPs
+    Residual Conv2d(16->16): 2,359,296 FLOPs
+    conv_16_xx (Conv2d): 262,144 FLOPs -> (4, 4)
+    sub_net Conv2d(16->32): 16,384 FLOPs -> (2, 2)
+    sub_net Conv2d(32->64): 16,384 FLOPs -> (1, 1)
+    Linear(64, 64): 8,192 FLOPs
+    Linear(64, 6): 768 FLOPs
+    Total: 5,072,722 FLOPs = 5.07 MFLOPs
+
+  Stage 4 - 8x8 CU (parent_axis=32):
+    Residual Conv2d(16->16): 294,912 FLOPs
+    Residual Conv2d(16->16): 294,912 FLOPs
+    conv_8_xx (Conv2d): 32,768 FLOPs -> (2, 2)
+    sub_net Conv2d(16->32): 4,096 FLOPs -> (1, 1)
+    Linear(32, 16): 1,024 FLOPs
+    Linear(16, 6): 192 FLOPs
+    Total: 634,322 FLOPs = 0.63 MFLOPs
+
+  Stage 4 - 8x16 CU (parent_axis=32):
+    Residual Conv2d(16->16): 589,824 FLOPs
+    Residual Conv2d(16->16): 589,824 FLOPs
+    conv_8_xx (Conv2d): 65,536 FLOPs -> (2, 2)
+    sub_net Conv2d(16->32): 4,096 FLOPs -> (1, 1)
+    Linear(32, 16): 1,024 FLOPs
+    Linear(16, 6): 192 FLOPs
+    Total: 1,263,058 FLOPs = 1.26 MFLOPs
+
+  Stage 4 - 4x4 CU (parent_axis=32):
+    Residual Conv2d(16->16): 73,728 FLOPs
+    Residual Conv2d(16->16): 73,728 FLOPs
+    conv_4_xx (Conv2d): 8,192 FLOPs -> (2, 2)
+    sub_net Conv2d(16->32): 4,096 FLOPs -> (1, 1)
+    Linear(32, 16): 1,024 FLOPs
+    Linear(16, 6): 192 FLOPs
+    Total: 162,770 FLOPs = 0.16 MFLOPs
+
+  Stage 4 - 4x8 CU (parent_axis=32):
+    Residual Conv2d(16->16): 147,456 FLOPs
+    Residual Conv2d(16->16): 147,456 FLOPs
+    conv_4_xx (Conv2d): 16,384 FLOPs -> (2, 2)
+    sub_net Conv2d(16->32): 4,096 FLOPs -> (1, 1)
+    Linear(32, 16): 1,024 FLOPs
+    Linear(16, 6): 192 FLOPs
+    Total: 319,954 FLOPs = 0.32 MFLOPs
+
+======================================================================
+STAGE 5 (parent_axis=16)
+======================================================================
+
+  Stage 5 - 8x8 CU (parent_axis=16):
+    Residual Conv2d(16->16): 294,912 FLOPs
+    Residual Conv2d(16->16): 294,912 FLOPs
+    conv_8_xx (Conv2d): 32,768 FLOPs -> (2, 2)
+    sub_net Conv2d(16->32): 4,096 FLOPs -> (1, 1)
+    Linear(32, 16): 1,024 FLOPs
+    Linear(16, 6): 192 FLOPs
+    Total: 634,322 FLOPs = 0.63 MFLOPs
+
+  Stage 5 - 8x16 CU (parent_axis=16):
+    Residual Conv2d(16->16): 589,824 FLOPs
+    Residual Conv2d(16->16): 589,824 FLOPs
+    conv_8_xx (Conv2d): 65,536 FLOPs -> (2, 2)
+    sub_net Conv2d(16->32): 4,096 FLOPs -> (1, 1)
+    Linear(32, 16): 1,024 FLOPs
+    Linear(16, 6): 192 FLOPs
+    Total: 1,263,058 FLOPs = 1.26 MFLOPs
+
+  Stage 5 - 4x4 CU (parent_axis=16):
+    Residual Conv2d(16->16): 73,728 FLOPs
+    Residual Conv2d(16->16): 73,728 FLOPs
+    conv_4_xx (Conv2d): 8,192 FLOPs -> (2, 2)
+    sub_net Conv2d(16->32): 4,096 FLOPs -> (1, 1)
+    Linear(32, 16): 1,024 FLOPs
+    Linear(16, 6): 192 FLOPs
+    Total: 162,770 FLOPs = 0.16 MFLOPs
+
+  Stage 5 - 4x8 CU (parent_axis=16):
+    Residual Conv2d(16->16): 147,456 FLOPs
+    Residual Conv2d(16->16): 147,456 FLOPs
+    conv_4_xx (Conv2d): 16,384 FLOPs -> (2, 2)
+    sub_net Conv2d(16->32): 4,096 FLOPs -> (1, 1)
+    Linear(32, 16): 1,024 FLOPs
+    Linear(16, 6): 192 FLOPs
+    Total: 319,954 FLOPs = 0.32 MFLOPs
+
+======================================================================
+STAGE 6 (parent_axis=8)
+======================================================================
+
+  Stage 6 - 4x4 CU (parent_axis=8):
+    Residual Conv2d(16->16): 73,728 FLOPs
+    Residual Conv2d(16->16): 73,728 FLOPs
+    conv_4_xx (Conv2d): 8,192 FLOPs -> (2, 2)
+    sub_net Conv2d(16->32): 4,096 FLOPs -> (1, 1)
+    Linear(32, 16): 1,024 FLOPs
+    Linear(16, 6): 192 FLOPs
+    Total: 162,770 FLOPs = 0.16 MFLOPs
+
+  Stage 6 - 4x8 CU (parent_axis=8):
+    Residual Conv2d(16->16): 147,456 FLOPs
+    Residual Conv2d(16->16): 147,456 FLOPs
+    conv_4_xx (Conv2d): 16,384 FLOPs -> (2, 2)
+    sub_net Conv2d(16->32): 4,096 FLOPs -> (1, 1)
+    Linear(32, 16): 1,024 FLOPs
+    Linear(16, 6): 192 FLOPs
+    Total: 319,954 FLOPs = 0.32 MFLOPs
+
+======================================================================
+SUMMARY - FLOPs for All Configurations
+======================================================================
+
+Configuration                  FLOPs (M)       FLOPs
+----------------------------------------------------------------------
+Stage 2 - 64x64                       78.62     78,617,090
+Stage 3 - 32x32                       10.18     10,178,066
+Stage 3 - 32x64                       20.24     20,237,842
+Stage 3 - 16x16                        2.56      2,557,778
+Stage 3 - 16x32                        5.07      5,072,722
+Stage 3 - 16x64                       10.10     10,102,610
+Stage 3 - 8x8                          0.63        634,322
+Stage 3 - 4x4                          0.16        162,770
+Stage 4 - 16x16                        2.56      2,557,778
+Stage 4 - 16x32                        5.07      5,072,722
+Stage 4 - 8x8                          0.63        634,322
+Stage 4 - 8x16                         1.26      1,263,058
+Stage 4 - 4x4                          0.16        162,770
+Stage 4 - 4x8                          0.32        319,954
+Stage 5 - 8x8                          0.63        634,322
+Stage 5 - 8x16                         1.26      1,263,058
+Stage 5 - 4x4                          0.16        162,770
+Stage 5 - 4x8                          0.32        319,954
+Stage 6 - 4x4                          0.16        162,770
+Stage 6 - 4x8                          0.32        319,954
+
+======================================================================
+Average FLOPs: 7.02 MFLOPs
+======================================================================
